@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CandleCraft: practise trading, opening soon</title>
+    <meta
+      name="description"
+      content="CandleCraft is an online trading academy where you practise on charts with virtual money. Try a practice chart now, and see what is opening first."
+    />
+    <meta name="theme-color" content="#f7b32b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CandleCraft" />
+    <meta property="og:title" content="Don't just learn trading. Practice it." />
+    <meta
+      property="og:description"
+      content="CandleCraft is opening soon. Try a practice chart while we build it."
+    />
+    <meta property="og:url" content="https://candle-craft-three.vercel.app/" />
+    <meta property="og:image" content="https://candle-craft-three.vercel.app/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://candle-craft-three.vercel.app/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="practice.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="band sun">
+      <header>
+        <a class="brand" href="#main">
+          <svg viewBox="0 0 28 32" width="28" height="32" aria-hidden="true">
+            <path d="M7 3v26M21 1v24" />
+            <rect class="down" x="2" y="10" width="10" height="13" />
+            <rect class="up" x="16" y="5" width="10" height="14" />
+          </svg>
+          CandleCraft
+        </a>
+        <nav aria-label="On this page">
+          <a href="#marking">How it works</a>
+          <a href="#next">What's coming</a>
+          <a href="#questions">Questions</a>
+        </nav>
+      </header>
+
+      <main id="main" class="hero">
+        <div class="pitch">
+          <p class="soon">Opening soon</p>
+          <h1>Don't just learn trading. Practice it.</h1>
+          <p class="lead">
+            CandleCraft is an online trading academy we are building in India. You learn a method,
+            then practise it on charts with virtual money, so your first mistakes cost nothing.
+          </p>
+          <p class="try">This is what practice feels like. Read the chart and make your call.</p>
+        </div>
+
+        <section class="lab" aria-labelledby="lab-title">
+          <div class="lab-head">
+            <h2 id="lab-title">Practice chart</h2>
+            <p id="round">1 of 3</p>
+          </div>
+          <svg id="chart" role="img" aria-labelledby="scene"></svg>
+          <div class="call">
+            <p id="scene">Turn on JavaScript to try the practice charts.</p>
+            <div id="choices"></div>
+            <div id="result" tabindex="-1" hidden>
+              <h3 id="verdict"></h3>
+              <p id="reason"></p>
+              <button id="again" type="button">Next chart</button>
+            </div>
+          </div>
+          <p class="note">We drew these charts for teaching. They are not real market prices.</p>
+        </section>
+      </main>
+    </div>
+
+    <section class="band" id="marking" aria-labelledby="marking-title">
+      <div class="split">
+        <div>
+          <h2 id="marking-title">We mark the decision, not the profit</h2>
+          <p>
+            A careless trade can make money, and a careful one can lose it. Each challenge stops a
+            chart partway. You mark the levels that matter, explain your reasoning and place a
+            practice trade. Then the chart plays on, and you see how well you read it.
+          </p>
+        </div>
+        <table>
+          <caption>
+            How four trades would be marked
+          </caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">Made money</th>
+              <th scope="col">Lost money</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Followed a plan</th>
+              <td class="good"><b>Good</b> Do it again.</td>
+              <td class="good"><b>Still good</b> Losses are part of any method.</td>
+            </tr>
+            <tr>
+              <th scope="row">No plan</th>
+              <td class="bad"><b>Lucky</b> Don't count on it.</td>
+              <td class="bad"><b>Poor</b> Go back over the lesson.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="band teal" aria-labelledby="path-title">
+      <h2 id="path-title">Eight steps, from your first candle to a final assessment</h2>
+      <ol class="path">
+        <li><b>Trading foundations</b> Candlesticks, order types and reading a chart</li>
+        <li><b>Technical analysis</b> Support, resistance, trends and indicators</li>
+        <li><b>Price action</b> Breakouts, fakeouts and candle psychology</li>
+        <li><b>Liquidity and structure</b> Sweeps, order blocks and fair value gaps</li>
+        <li><b>Strategy development</b> Entry, exit and when an idea is wrong</li>
+        <li><b>Risk and psychology</b> Position size, drawdowns and discipline</li>
+        <li><b>Advanced trading lab</b> Backtesting and several timeframes at once</li>
+        <li><b>Mastery assessment</b> Practical challenges and a certificate</li>
+      </ol>
+    </section>
+
+    <section class="band" id="next" aria-labelledby="next-title">
+      <h2 id="next-title">What opens, and in what order</h2>
+      <ol class="phases">
+        <li>
+          <h3>First</h3>
+          <ul>
+            <li><b>Courses</b> with lessons, videos and a quiz as you go</li>
+            <li>
+              <b>Strategy library</b> with full rules and the times each strategy failed, starting
+              with the 45-Minute Lens
+            </li>
+            <li><b>E-books</b> you read in your browser, with bookmarks and notes</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Then</h3>
+          <ul>
+            <li><b>Trading simulator</b> with virtual money, stop-losses and targets</li>
+            <li><b>Chart challenges</b> from easy to hard, with a new one each day</li>
+            <li><b>Your dashboard</b> showing which skills need work</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Later</h3>
+          <ul>
+            <li><b>Trading journal</b> and backtesting</li>
+            <li><b>Assessments</b> and course certificates</li>
+            <li><b>AI tutor</b>, community and a strategy builder</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="band shelf" aria-labelledby="books-title">
+      <h2 id="books-title">On the bookshelf</h2>
+      <ul class="books">
+        <li>The 45-Minute Lens</li>
+        <li>Market Liquidity</li>
+        <li>The Chart Reader</li>
+        <li>The CandleCraft Market Masterbook</li>
+        <li>Candle Psychology</li>
+        <li>Advanced Price Action</li>
+      </ul>
+    </section>
+
+    <section class="band" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Questions</h2>
+      <dl>
+        <div>
+          <dt>Will I trade with real money?</dt>
+          <dd>
+            No. All practice on CandleCraft uses virtual money, and no real orders are placed.
+          </dd>
+        </div>
+        <div>
+          <dt>Will you tell me what to buy?</dt>
+          <dd>No. We teach methods and how to test them. We don't give tips or trading calls.</dd>
+        </div>
+        <div>
+          <dt>Will it be free?</dt>
+          <dd>
+            There will be a free membership and a paid one with more in it. We haven't set prices
+            yet.
+          </dd>
+        </div>
+        <div>
+          <dt>When does it open?</dt>
+          <dd>We haven't set a date. This page will change as each part gets close.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <footer class="band ink">
+      <p class="brand">CandleCraft</p>
+      <p>
+        CandleCraft is for education only, for people aged 18 and over. It does not give investment
+        advice or recommend any security. Trading involves risk of loss, and doing well in practice
+        does not mean you will do well in real markets.
+      </p>
+      <p><a href="#main">Try the practice charts again</a></p>
+    </footer>
+  </body>
+</html>
