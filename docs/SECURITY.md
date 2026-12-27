@@ -1,0 +1,20 @@
+# Security and privacy
+## Threat model and controls
+| Threat | Required control and verification |
+|---|---|
+| IDOR/privilege escalation | Validate auth per request, owner-scoped queries, explicit role checks; RLS and least grants on every exposed table/view; no role in editable profile. Cross-user negative tests. |
+| Future/answer leakage | Private dataset, rubrics, score keys, object storage; server projection cursor; disable cache/preload of private material; verify source bundles/network/exports. |
+| Replay race/ledger fraud | Transaction row lock or optimistic revision, unique idempotency key and body hash, integer cash/decimal price invariants; audit event. |
+| XSS/CSRF/injection | Render sanitized allowed blocks, no untrusted HTML/scripts, CSP, nonce where necessary, strict input schemas and SQL parameters, SameSite cookies + origin/CSRF checks; safe redirects. |
+| Credential compromise | Supabase auth, secure HTTP-only cookies, rate limit/reset enumeration controls, MFA for admin/reviewer, session revoke, no plaintext passwords. |
+| File abuse | Allowlisted MIME+magic bytes/size, quarantine+scan, thumbnails/transcode safe worker, short-lived scoped URL, no public buckets for gated content, sanitize filenames. |
+| Payment forgery | Signature raw body constant-time verification, dedup, verify amount/currency/customer/provider state, reconcile; don't store card/UPI credentials. |
+| Prompt injection/tutor abuse | Treat text and documents as untrusted, approved retrieval only, no tool authority or secrets, context segregation, safety filter, token/rate limits, reporting. |
+| DoS/worker abuse | Rate limits, queue quotas, bounded AST/jobs, backpressure, retry limits, timeout and cancellation. |
+| Data exfiltration | TLS, platform encryption, private credentials, least access, log redaction; signed assets; no data in git; dependency scanning. |
+## RBAC and operations
+Guest published projections only; student read own rows and entitled content; editor draft, reviewer approve, support limited redacted records, admin scoped permissions (role grants and financial overrides require audit). DB service-role keys bypass RLS and must stay on trusted backend restricted jobs. Explicit grants/revoke, RLS USING/WITH CHECK, security-invoker views, controlled SECURITY DEFINER functions with fixed search_path and EXECUTE revoked from public. Test real anon/auth identities and direct REST access. Secrets via per-environment vault, rotate after incident; no live credentials shared with preview. Lockfile review, SCA, secret scan and automated security checks.
+## Privacy and retention proposals
+Collect email, adult attestation, optional display name, progress and simulated activity; no PAN/Aadhaar/bank credential requirement for learning. Consent/notice version, separate optional marketing opt-in, user export/delete and grievance channel, processor contracts and hosting-region assessment. Proposed operational retention: logs 90 days with PII redacted, backups rolling 30 days, tutor conversations 30 days or less; financial/statutory evidence per counsel-confirmed retention, deletion workflow anonymizes retained legal records. Proposals subject to DPO/legal review and statutory requirements. Identify data controller, subprocessors, cross-border transfers, consent/revocation, age gate and abuse handling in policy. No production analytics trackers without approval. 
+## Incident and release
+Document on-call owner, triage, isolate/disable compromised function, rotate credentials, preserve minimal forensic logs, assess notice/reporting deadlines with counsel, restore validated backup, retrospective. Stage backup/restore, payment reconciliation, load, accessibility, pen test of auth/media/order boundaries, critical/high issues closed before production. Verify security headers, HTTPS, logs and alert thresholds, no staging data in prod. References: https://supabase.com/docs/guides/security/production-checklist and row-level-security docs; https://razorpay.com/docs/webhooks. No security testing executed in Phase 0.
